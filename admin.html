@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Venu.Finds Admin</title>
+<meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F4F3" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F26B1D'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23141414' stroke-width='7'/%3E%3Cpath d='M38 38l12 12' stroke='%23141414' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anek-latin@5/index.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/admin.css">
+<!-- The live site data. The admin edits a draft copy and downloads an updated data.js -->
+<script src="data.js"></script>
+<!-- Results of the last link check, written by tools/check_links.py -->
+<script src="link-report.js"></script>
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("venu-admin-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body class="admin">
+
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html" target="_blank" rel="noopener" title="Open your site">
+      <img id="tbAvatar" src="images/venu.jpg" alt="">
+      <strong id="tbTitle">Venu.Finds</strong>
+      <span>Admin</span>
+    </a>
+    <span class="badge" id="draftBadge">Up to date</span>
+  </div>
+  <div class="tb-right">
+    <button type="button" class="icon-btn" id="undoBtn" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+    <button type="button" class="icon-btn" id="redoBtn" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button type="button" class="icon-btn notes-btn" id="notesBtn" aria-label="Notifications" title="Notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notesPanel"><span class="notes-count" id="notesCount" hidden></span></button>
+    <button type="button" class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch theme"></button>
+    <button type="button" class="icon-btn preview-open" id="previewBtn" aria-label="Show preview" title="Preview"></button>
+    <button type="button" class="btn btn-primary" id="downloadBtn"><span class="tb-icon"></span><span class="tb-label">Download update</span></button>
+  </div>
+</header>
+
+<div class="notes" id="notesPanel" role="dialog" aria-labelledby="notesTitle" hidden></div>
+
+<div class="workspace">
+  <main class="panel" id="panel" tabindex="-1"></main>
+
+  <aside class="preview" id="preview" aria-label="Live preview">
+    <div class="pv-bar">
+      <span class="pv-title">Preview</span>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-device="phone" aria-pressed="true" title="Phone"></button>
+        <button type="button" data-device="desktop" aria-pressed="false" title="Desktop"></button>
+      </div>
+      <div class="seg" role="group" aria-label="Preview theme">
+        <button type="button" data-ptheme="light" aria-pressed="false" title="Light mode"></button>
+        <button type="button" data-ptheme="dark" aria-pressed="true" title="Dark mode"></button>
+      </div>
+      <a class="icon-btn plain" id="openSite" href="index.html" target="_blank" rel="noopener" aria-label="Open your site in a new tab" title="Open your site"></a>
+      <button type="button" class="icon-btn plain pv-close" id="previewClose" aria-label="Close preview"></button>
+    </div>
+    <div class="pv-stage" id="pvStage">
+      <div class="device phone" id="device">
+        <iframe id="pvFrame" src="index.html?preview=1" title="Preview of your site"></iframe>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+<input type="file" id="fileData" accept=".js,.json,text/javascript,application/json" hidden>
+
+<script src="assets/icons.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
