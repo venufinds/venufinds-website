@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venu.Finds | Budget-friendly finds and smart shopping tips</title>
+<meta name="description" content="Curating budget-friendly finds and smart shopping tips for savvy shoppers. Explore my latest discoveries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venufinds.com/">
+<meta property="og:title" content="Venu.Finds">
+<meta property="og:description" content="Budget-friendly finds and smart shopping tips, all in one place.">
+<!-- Link preview photo for WhatsApp/Instagram shares: upload a 1200x630 "og.jpg" next to index.html -->
+<meta property="og:image" content="https://venufinds.com/og.jpg">
+<meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F4F3" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F26B1D'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23141414' stroke-width='7'/%3E%3Cpath d='M38 38l12 12' stroke='%23141414' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anek-latin@5/index.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/site.css">
+<!-- All products, categories, profile and settings live in data.js (managed in admin.html) -->
+<script src="data.js"></script>
+<script>
+  // Pick light or dark before the page paints: the visitor's choice, else the site default, else the device setting
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("venu-theme"); } catch (e) {}
+    if (location.search.indexOf("preview") > -1) t = null;
+    if (t !== "light" && t !== "dark") {
+      var d = (window.VENU_DATA && VENU_DATA.settings && VENU_DATA.settings.theme) || "system";
+      t = d === "light" || d === "dark" ? d : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="profile">
+    <img class="avatar" id="avatar" src="images/venu.jpg" alt="Venu.Finds" width="80" height="80">
+    <div class="who">
+      <h1 id="title">Venu.Finds</h1>
+      <p id="bio">Curating budget-friendly finds and smart shopping tips for savvy shoppers. Explore my latest discoveries below.</p>
+    </div>
+    <nav class="socials" id="socials" aria-label="Social media"></nav>
+    <div class="site-tools">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch theme"></button>
+    </div>
+  </div>
+
+  <section class="featured" id="featured" aria-roledescription="carousel" aria-label="Featured finds">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <button type="button" class="icon-btn arrow" id="prev" aria-label="Previous find"></button>
+      <button type="button" class="see-all" id="seeAll">See all finds</button>
+      <button type="button" class="icon-btn arrow" id="next" aria-label="Next find"></button>
+    </div>
+    <p class="sr-only" id="slideStatus" aria-live="polite"></p>
+  </section>
+</header>
+
+<div class="page" id="finds">
+  <div class="side">
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+  </div>
+  <div class="main">
+    <div class="search" role="search">
+      <label class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <span class="sr-only">Search products</span>
+        <input id="q" type="search" placeholder="Search finds" autocomplete="off" enterkeyhint="search">
+      </label>
+    </div>
+    <main id="results"></main>
+    <p id="status" class="sr-only" aria-live="polite"></p>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Product links on this page are affiliate links. I may earn a small commission when you buy through them, at no extra cost to you.</p>
+  <p>&copy; <span id="year"></span> <span id="footName">Venu.Finds</span></p>
+</footer>
+
+<noscript><p style="padding:16px">Turn on JavaScript to see the products.</p></noscript>
+<script src="assets/icons.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
